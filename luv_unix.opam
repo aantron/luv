@@ -17,6 +17,7 @@ depends: [
   "dune" {>= "2.0.0"}
   "luv" {>= "0.5.8"}  # uv.h.
   "ocaml" {>= "4.03.0"}
+  "odoc" {with-doc & = "2.4.0"}
 ]
 
 build: [

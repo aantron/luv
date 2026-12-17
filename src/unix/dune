@@ -3,3 +3,6 @@
  (libraries luv luv.c unix)
  (foreign_stubs (language c) (names luv_unix))
  (flags (:standard -w -49)))
+
+(documentation
+ (package luv_unix))

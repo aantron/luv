@@ -174,13 +174,15 @@ DOCS := docs/_build
 .PHONY : docs
 docs : luvbook api-docs
 	mkdir -p $(DOCS)
+	rm -rf $(DOCS)/luv $(DOCS)/luv_unix $(DOCS)/odoc.support
 	cp -r _build/default/_doc/_html/luv $(DOCS)
+	cp -r _build/default/_doc/_html/luv_unix $(DOCS)
 	cp -r _build/default/_doc/_html/odoc.support $(DOCS)
 	@echo See $(DOCS)/index.html
 
 .PHONY : api-docs
 api-docs :
-	dune build @doc -p luv
+	dune build @doc -p luv,luv_unix
 
 SPHINX=7.2.6
 

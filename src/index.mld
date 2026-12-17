@@ -85,6 +85,7 @@ presented in the user guide.
 - {!Luv.System_info} — system information
 - {!Luv.Pid} — process ids
 - {!Luv.Os_fd} — system file descriptor interop
+- {{:../luv_unix/Luv_unix/index.html} [Luv.Unix]} — helpers for interfacing Luv and Unix
 - {!Luv.DLL} — dynamic linking
 - {!Luv.Passwd} — current user information
 - {!Luv.Async} — inter-loop communication
