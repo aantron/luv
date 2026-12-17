@@ -21,14 +21,14 @@ let loadavg () =
 
 let free_memory () =
   let result = C.Functions.Resource.free_memory () in
-  if Unsigned.UInt64.(equal result zero) then
+  if Unsigned.UInt64.(compare result zero) = 0 then
     None
   else
     Some result
 
 let total_memory () =
   let result = C.Functions.Resource.total_memory () in
-  if Unsigned.UInt64.(equal result zero) then
+  if Unsigned.UInt64.(compare result zero) = 0 then
     None
   else
     Some result
