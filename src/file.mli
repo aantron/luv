@@ -863,10 +863,10 @@ val realpath :
   string ->
   ((string, Error.t) result -> unit) ->
     unit
-(** Resolves a real absolute path to the given file.
+(** Resolves the given path to a canonical absolute path.
 
     Binds {{:http://docs.libuv.org/en/v1.x/fs.html#c.uv_fs_realpath}
-    [uv_fs_readpath]}. See
+    [uv_fs_realpath]}. See
     {{:http://man7.org/linux/man-pages/man3/realpath.3p.html} [realpath(3p)]}.
     The synchronous version is {!Luv.File.Sync.realpath}.
 
