@@ -14,3 +14,4 @@ node_modules/
 libuv-scratch/
 .vscode/
 *.swp
+w/
