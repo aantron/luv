@@ -125,7 +125,7 @@ various Luv APIs. Here are some sample calls:
 
     let secondary_loop = Luv.Loop.init () |> Stdlib.Result.get_ok in (* ... *)
 
-    ignore @@ Luv.Loop.run ~loop:secondary_loop ();
+    ignore (Luv.Loop.run ~loop:secondary_loop () : bool);
 
     Luv.File.open_ ~loop:secondary_loop "foo" [`RDONLY] (fun _ -> (* ... *))
 
