@@ -10,7 +10,8 @@ jobs:
             ocaml: 5
           - os: ubuntu-latest
             ocaml: 4
-          - os: ubuntu-latest
+          # OCaml 4.11 doesn't compile under C23 (GCC 15+).
+          - os: ubuntu-24.04
             ocaml: 4.11.0
           - os: macos-latest
             ocaml: 4
