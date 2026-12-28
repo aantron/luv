@@ -1,0 +1,34 @@
+name: probe-57
+on:
+  push:
+    branches:
+      - probe-57
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 5
+
+      - run: opam install -y --deps-only .
+
+      - run: opam exec -- dune build test/probe57/probe57.exe
+
+      - run: |
+          for mode in immediate immediate immediate nowait sleep timer; do
+            opam exec -- _build/default/test/probe57/probe57.exe "$mode"
+          done
+        timeout-minutes: 3
