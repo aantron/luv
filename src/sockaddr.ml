@@ -47,14 +47,20 @@ struct
     | socket_type -> `OTHER socket_type
 end
 
-type t = C.Types.Sockaddr.storage
+type t = {
+  storage : C.Types.Sockaddr.storage;
+  length : int; (* Used with AF_UNIX paths. *)
+}
 
-let make () =
-  Ctypes.make C.Types.Sockaddr.storage
+let make storage length =
+  {storage; length}
+
+let length address =
+  address.length
 
 let as_sockaddr address =
-  Ctypes.(coerce
-    (ptr C.Types.Sockaddr.storage) (ptr C.Types.Sockaddr.t) (addr address))
+  Ctypes.(coerce (ptr C.Types.Sockaddr.storage) (ptr C.Types.Sockaddr.t)
+    (addr address.storage))
 
 let null =
   Ctypes.(from_voidp C.Types.Sockaddr.t null)
@@ -67,13 +73,23 @@ let as_in6 address =
   Ctypes.(coerce
     (ptr C.Types.Sockaddr.storage) (ptr C.Types.Sockaddr.in6) (addr address))
 
-let from_string c_function coerce ip port =
-  let storage = make () in
+let from_string c_function coerce length ip port =
+  let storage = Ctypes.make C.Types.Sockaddr.storage in
+  let address = make storage length in
   c_function (Ctypes.ocaml_string_start ip) port (coerce storage)
-  |> Error.to_result storage
+  |> Error.to_result address
 
-let ipv4 = from_string C.Functions.Sockaddr.ip4_addr as_in
-let ipv6 = from_string C.Functions.Sockaddr.ip6_addr as_in6
+let ipv4 =
+  from_string
+    C.Functions.Sockaddr.ip4_addr
+    as_in
+    (Ctypes.sizeof C.Types.Sockaddr.in_)
+
+let ipv6 =
+  from_string
+    C.Functions.Sockaddr.ip6_addr
+    as_in6
+    (Ctypes.sizeof C.Types.Sockaddr.in6)
 
 let finish_to_string c_function coerce storage =
   let buffer_size = 64 in
@@ -86,51 +102,65 @@ let finish_to_string c_function coerce storage =
   let length = Bytes.index buffer '\000' in
   Some (Bytes.sub_string buffer 0 length)
 
-let to_string storage =
+let to_string address =
   let family =
-    Ctypes.getf storage C.Types.Sockaddr.family
+    Ctypes.getf address.storage C.Types.Sockaddr.family
     |> C.Functions.Sockaddr.sa_family_to_int
     |> Address_family.from_c
   in
   if family = `INET then
-    finish_to_string C.Functions.Sockaddr.ip4_name as_in storage
+    finish_to_string C.Functions.Sockaddr.ip4_name as_in address.storage
   else if family = `INET6 then
-    finish_to_string C.Functions.Sockaddr.ip6_name as_in6 storage
+    finish_to_string C.Functions.Sockaddr.ip6_name as_in6 address.storage
   else
     None
 
 let finish_to_port network_order_port =
   Some (Unsigned.UShort.to_int (C.Functions.Sockaddr.ntohs network_order_port))
 
-let port storage =
+let port address =
   let family =
-    Ctypes.getf storage C.Types.Sockaddr.family
+    Ctypes.getf address.storage C.Types.Sockaddr.family
     |> C.Functions.Sockaddr.sa_family_to_int
     |> Address_family.from_c
   in
   if family = `INET then
     finish_to_port
-      (Ctypes.(getf (!@ (as_in storage)) C.Types.Sockaddr.sin_port))
+      (Ctypes.(getf (!@ (as_in address.storage)) C.Types.Sockaddr.sin_port))
   else if family = `INET6 then
     finish_to_port
-      (Ctypes.(getf (!@ (as_in6 storage)) C.Types.Sockaddr.sin6_port))
+      (Ctypes.(getf (!@ (as_in6 address.storage)) C.Types.Sockaddr.sin6_port))
   else
     None
 
 let copy_storage address =
-  let storage = make () in
+  let storage = Ctypes.make C.Types.Sockaddr.storage in
   Ctypes.(addr storage <-@ !@ address);
-  storage
+  let family =
+    Ctypes.getf storage C.Types.Sockaddr.family
+    |> C.Functions.Sockaddr.sa_family_to_int
+    |> Address_family.from_c
+  in
+  let length =
+    if family = `INET then
+      Ctypes.sizeof C.Types.Sockaddr.in_
+    else if family = `INET6 then
+      Ctypes.sizeof C.Types.Sockaddr.in6
+    else
+      0
+  in
+  make storage length
 
 let copy_sockaddr length address =
-  let storage = make () in
+  let storage = Ctypes.make C.Types.Sockaddr.storage in
   C.Functions.Sockaddr.memcpy_from_sockaddr
     (Ctypes.addr storage) address length;
-  storage
+  make storage length
 
 let wrap_c_getter c_function handle =
-  let storage = make () in
+  let storage = Ctypes.make C.Types.Sockaddr.storage in
   let length =
     Ctypes.(allocate int) (Ctypes.sizeof C.Types.Sockaddr.storage) in
-  c_function handle (as_sockaddr storage) length
-  |> Error.to_result storage
+  c_function handle (as_sockaddr (make storage 0)) length
+  |> Error.to_result_f @@ fun () ->
+  make storage (Ctypes.(!@) length)

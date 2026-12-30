@@ -39,3 +39,19 @@ sig
         [Unix.file_descr]}. *)
   end
 end
+
+module Sockaddr :
+sig
+  include module type of Luv.Sockaddr with type t = Luv.Sockaddr.t
+
+  val from_unix : Unix.sockaddr -> (t, Error.t) result
+  (** Attempts to convert from a
+      {{:https://caml.inria.fr/pub/docs/manual-ocaml/libref/Unix.html#TYPEsockaddr}
+      [Unix.sockaddr]} to a {!Luv.Sockaddr.t}. Fails on Windows if the address
+      is in [ADDR_UNIX]. *)
+
+  val to_unix : t -> (Unix.sockaddr, Error.t) result
+  (** Attempts to convert a {!Luv.Sockaddr.t} to a
+      {{:https://caml.inria.fr/pub/docs/manual-ocaml/libref/Unix.html#TYPEsockaddr}
+      [Unix.sockaddr]}. Fails for unsupported address families. *)
+end

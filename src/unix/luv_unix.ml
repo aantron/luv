@@ -54,3 +54,49 @@ struct
       to_unix_helper (Ctypes.(raw_address_of_ptr (to_voidp (addr os_socket))))
   end
 end
+
+module Sockaddr =
+struct
+  include Luv.Sockaddr
+
+  let to_luv_error = function
+    | Unix.ENAMETOOLONG -> `ENAMETOOLONG
+    | Unix.ENOENT -> `ENOENT
+    | Unix.EAFNOSUPPORT -> `EAFNOSUPPORT
+    | Unix.EINVAL -> `EINVAL
+    | _ -> `UNKNOWN
+
+  external from_unix_helper : Unix.sockaddr -> nativeint -> int =
+    "luv_unix_sockaddr_to_luv"
+
+  let from_unix unix_sockaddr =
+    match unix_sockaddr with
+    | Unix.ADDR_UNIX _ when Sys.os_type = "Win32" ->
+      Error `EAFNOSUPPORT
+    | _ ->
+      let storage = Ctypes.make C.Types.Sockaddr.storage in
+      let pointer = Ctypes.(raw_address_of_ptr (to_voidp (addr storage))) in
+      try
+        let length = from_unix_helper unix_sockaddr pointer in
+        Ok (make storage length)
+      with Unix.Unix_error (error, _, _) ->
+        Error (to_luv_error error)
+
+  external to_unix_helper : nativeint -> int -> Unix.sockaddr =
+    "luv_unix_sockaddr_to_unix"
+
+  let to_unix sockaddr =
+    match length sockaddr with
+    | 0 -> Error `EAFNOSUPPORT
+    | address_length ->
+      let pointer =
+        Ctypes.(raw_address_of_ptr (to_voidp (as_sockaddr sockaddr))) in
+      let result =
+        try
+          Ok (to_unix_helper pointer address_length)
+        with Unix.Unix_error (error, _, _) ->
+          Error (to_luv_error error)
+      in
+      ignore (Sys.opaque_identity sockaddr);
+      result
+end

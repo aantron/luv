@@ -5,6 +5,7 @@
 
 #define CAML_NAME_SPACE
 #include <caml/mlvalues.h>
+#include <caml/socketaddr.h>
 #include <caml/unixsupport.h>
 #include <uv.h>
 
@@ -62,4 +63,23 @@ CAMLprim value luv_os_socket_to_unix_fd(value os_socket_storage)
 #else
     return win_alloc_socket(*os_socket);
 #endif
+}
+
+CAMLprim value luv_unix_sockaddr_to_luv(value unix_sockaddr, value storage)
+{
+    socklen_param_type address_length;
+    union sock_addr_union *destination =
+        (union sock_addr_union*)Nativeint_val(storage);
+
+    get_sockaddr(unix_sockaddr, destination, &address_length);
+
+    return Val_int(address_length);
+}
+
+CAMLprim value luv_unix_sockaddr_to_unix(value storage, value length)
+{
+    union sock_addr_union *source =
+        (union sock_addr_union*)Nativeint_val(storage);
+
+    return alloc_sockaddr(source, Int_val(length), -1);
 }

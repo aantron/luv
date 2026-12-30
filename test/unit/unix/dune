@@ -1,0 +1,15 @@
+(cram
+ (alias runtest-windows)
+ (deps
+   roundtrip.exe
+   unix_domain.exe
+   tcp.exe
+ ))
+
+(executables
+ (names
+   roundtrip
+   tcp
+   unix_domain)
+ (libraries luv luv_unix unit_helpers unix)
+ (flags -open Unit_helpers))

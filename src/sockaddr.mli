@@ -78,6 +78,8 @@ val port : t -> int option
 
 (* Internal functions; do not use. *)
 
+val make : C.Types.Sockaddr.storage -> int -> t
+val length : t -> int
 val copy_storage : C.Types.Sockaddr.storage Ctypes.ptr -> t
 val copy_sockaddr : int -> C.Types.Sockaddr.t Ctypes.ptr -> t
 
