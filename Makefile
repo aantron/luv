@@ -8,19 +8,19 @@ watch :
 
 .PHONY : test
 test :
-	dune runtest --no-buffer --force
+	dune runtest --root . --no-buffer --force
 
 .PHONY : test-watch
 test-watch :
-	dune runtest --no-buffer --force --watch
+	dune runtest --root . --no-buffer --force --watch
 
 .PHONY : promote
 promote :
-	dune promote
+	dune promote --root .
 
 .PHONY : examples
 examples :
-	dune build \
+	dune build --root . \
 	  example/hello_world.exe \
 	  example/delay.exe \
 	  example/print_using_file.exe \
@@ -256,5 +256,5 @@ release : check-ejected-build clean
 
 .PHONY : clean
 clean :
-	dune clean
+	dune clean --root .
 	rm -rf _build docs/_build luv-* *.tar *.tar.gz _release *.install echo-pipe
