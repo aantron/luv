@@ -35,6 +35,10 @@ jobs:
         with:
           ocaml-compiler: ${{ matrix.ocaml }}
 
+      # Dune 3.26 links against glibc-only __getauxval on arm64 musl.
+      - if: ${{ matrix.static }}
+        run: opam pin add --yes dune 3.25.0
+
       - run: opam install -y --deps-only .
 
       - if: ${{ !matrix.static }}
