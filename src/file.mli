@@ -201,15 +201,18 @@ sig
       [`IFMT], [`IFDIR], [`IFBLK], [`IFCHR], [`IFLNK], [`IFIFO] are available
       since Luv 0.5.4. *)
 
-  type numeric
-  (** Abstract type for a bit field of permissions bits, i.e., an [int] in which
-      multiple bits may be set. These bit fields are returned by operations such
-      as {!Luv.File.stat}. *)
+  type numeric = int
+  (** A bit field of permissions bits: an [int] in which multiple bits may be
+      set. These bit fields are returned by operations such as
+      {!Luv.File.stat}. *)
 
   val test : t list -> numeric -> bool
   (** [Luv.File.Mode.test mask bits] checks whether all the bits in [mask] are
       set in [bits]. For example, if [bits] contains [0o644],
       [Luv.File.Mode.test [`IRUSR] bits] evaluates to [true]. *)
+
+  val to_int : t list -> numeric
+  (** Returns the numeric representation of the given set of mode flags. *)
 end
 
 val open_ :

@@ -171,7 +171,7 @@ struct
 
   type numeric = int
 
-  let list_to_c =
+  let to_int =
     Helpers.Bit_field.list_to_c to_c
 
   let test =
@@ -494,7 +494,7 @@ struct
       C.Blocking.File.open_
       returns_file
       (fun run ?(mode = Mode.file_default) path flags ->
-        let mode = Mode.list_to_c mode in
+        let mode = Mode.to_int mode in
         let flags = Helpers.Bit_field.list_to_c Open_flag.to_c flags in
         run (!path @@ !flags @@ !mode) no_cleanup)
 
@@ -532,7 +532,7 @@ struct
       C.Blocking.File.mkdir
       returns_error
       (fun run ?(mode = Mode.directory_default) path ->
-        let mode = Mode.list_to_c mode in
+        let mode = Mode.to_int mode in
         run (!path @@ !mode) no_cleanup)
 
   let mkdtemp =
@@ -663,7 +663,7 @@ struct
       c_function
       returns_error
       (fun run argument mode ->
-        let mode = Mode.list_to_c mode in
+        let mode = Mode.to_int mode in
         run (!argument @@ !mode) no_cleanup)
 
   let chmod = generic_chmod C.Blocking.File.chmod
