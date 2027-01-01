@@ -27,7 +27,7 @@ val init :
     On libuv prior to 1.7.0, using [?domain] causes this function to return
     [Error `ENOSYS] ("Function not implemented").
 
-    [?recvmmsg] is requires Luv 0.5.2 and libuv 1.37.0. Passing it with earlier
+    [?recvmmsg] requires Luv 0.5.2 and libuv 1.37.0. Passing it with earlier
     libuv has no effect.
 
     {{!Luv.Require} Feature checks}:
