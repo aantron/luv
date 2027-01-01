@@ -23,12 +23,14 @@ let open_ udp socket =
   C.Functions.UDP.open_ udp socket
   |> Error.to_result ()
 
-let bind ?(ipv6only = false) ?(reuseaddr = false) udp address =
+let bind ?(ipv6only = false) ?(reuseaddr = false) ?(linux_recverr = false)
+    udp address =
   let flags =
     let accumulate = Helpers.Bit_field.accumulate in
     0
     |> accumulate C.Types.UDP.Flag.ipv6only ipv6only
     |> accumulate C.Types.UDP.Flag.reuseaddr reuseaddr
+    |> accumulate C.Types.UDP.Flag.linux_recverr linux_recverr
   in
   C.Functions.UDP.bind udp (Sockaddr.as_sockaddr address) flags
   |> Error.to_result ()

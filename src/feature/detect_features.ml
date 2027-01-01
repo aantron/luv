@@ -303,6 +303,7 @@ let () =
   needs 33 "tty_vterm_state" "See {!Luv.TTY.set_vterm_state}.";
   needs 27 "udp_connect" "See {!Luv.UDP.Connected}.";
   needs  7 "udp_init_ex" "See {!Luv.UDP.init}.";
+  needs 42 "udp_linux_recverr" "See {!Luv.UDP.bind}.";
   needs 35 "udp_mmsg_chunk" "See [`MMSG_CHUNK] in {!Luv.UDP.Recv_flag.t}.";
   needs 40 "udp_mmsg_free" "See [`MMSG_FREE] in {!Luv.UDP.Recv_flag.t}.";
   needs 37 "udp_recvmmsg" "See {!Luv.UDP.init}.";

@@ -647,6 +647,7 @@
 #if UV_VERSION_MAJOR == 1 && UV_VERSION_MINOR < 42
     #define UV_EOVERFLOW 0x4242424
     #define UV_ESOCKTNOSUPPORT 0x5242424
+    #define UV_UDP_LINUX_RECVERR 0
 
     static int uv_try_write2(
         uv_stream_t *stream, const uv_buf_t *bufs, unsigned int nbufs,

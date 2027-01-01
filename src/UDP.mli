@@ -42,13 +42,19 @@ val open_ : t -> Os_fd.Socket.t -> (unit, Error.t) result
     [uv_udp_open]}. *)
 
 val bind :
-  ?ipv6only:bool -> ?reuseaddr:bool -> t -> Sockaddr.t ->
+  ?ipv6only:bool -> ?reuseaddr:bool -> ?linux_recverr:bool -> t -> Sockaddr.t ->
     (unit, Error.t) result
 (** Assigns an address to the given UDP handle.
 
     Binds {{:http://docs.libuv.org/en/v1.x/udp.html#c.uv_udp_bind}
     [uv_udp_bind]}. See {{:http://man7.org/linux/man-pages/man3/bind.3p.html}
-    [bind(3p)]}. *)
+    [bind(3p)]}.
+
+    [?linux_recverr] requires Luv 1.0.0 and libuv 1.42.0. Passing it with
+    earlier libuv has no effect.
+
+    {{!Luv.Require} Feature check}:
+    [Luv.Require.(has udp_linux_recverr)] *)
 
 val getsockname : t -> (Sockaddr.t, Error.t) result
 (** Retrieves the address assigned to the given UDP handle.
