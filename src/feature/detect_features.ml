@@ -47,8 +47,7 @@ let type_feature_doc = {|(** A value of type ['a feature] is physically either a
 let get_doc = {|(** Returns the value of a feature at run time — in the ordinary
     way. Examples:
 
-    - [Luv.Require.(get luv05)] returns [7] at the time of this writing — the
-      current patch version of Luv (0.5.7).
+    - [Luv.Require.(get libuv1)] returns the linked libuv 1.x minor version.
     - [Luv.Require.(get random)] returns [true] if Luv was linked with a libuv
       late enough that it supports [uv_random] (1.33.0 or higher). *)|}
 
@@ -221,7 +220,9 @@ let () =
   let int = int context in
 
   int "libuv1" version ~doc:"libuv minor version in the 1.x series.";
-  int "luv05" 7 ~doc:"Luv patch version in the 0.5.x series.";
+  int "luv05" 7
+    ~doc:("Legacy 0.5.x feature check. Retained for compatibility; always "
+          ^ "[7], not the current Luv version.");
 
   let needs min name doc =
     let doc = Printf.sprintf "%s Requires libuv 1.%i.0." doc min in
