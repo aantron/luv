@@ -6,16 +6,19 @@ let statfs_path =
   else
     Printf.sprintf "%c:\\" (Sys.getcwd ()).[0]
 
-let with_file_for_reading ?(to_fail = false) f =
-  let flags =
-    if not to_fail then
-      [`RDONLY]
-    else
-      [`WRONLY]
-  in
+let with_dummy_file f =
+  let filename = "temporary_scratch_file" in
 
+  open_out filename |> close_out;
+
+  f filename;
+
+  if Sys.file_exists filename then
+    Sys.remove filename
+
+let with_open_file filename flags f =
   let file =
-    Luv.File.Sync.open_ "read_test_input" flags
+    Luv.File.Sync.open_ filename flags
     |> check_success_result "open_"
   in
 
@@ -23,6 +26,14 @@ let with_file_for_reading ?(to_fail = false) f =
 
   Luv.File.Sync.close file
   |> check_success_result "close"
+
+let with_file_for_reading f =
+  with_open_file "read_test_input" [`RDONLY] f
+
+let with_write_only_file f =
+  with_dummy_file begin fun filename ->
+    with_open_file filename [`WRONLY] f
+  end
 
 let with_file_for_writing f =
   let filename = "write_test_output" in
@@ -42,16 +53,6 @@ let with_file_for_writing f =
   close_in channel;
 
   Alcotest.(check string) "content" "ope" content
-
-let with_dummy_file f =
-  let filename = "test_dummy" in
-
-  open_out filename |> close_out;
-
-  f filename;
-
-  if Sys.file_exists filename then
-    Sys.remove filename
 
 let with_directory f =
   let directory = "dir" in
@@ -235,7 +236,7 @@ let tests = [
     end;
 
     "read failure: async", `Quick, begin fun () ->
-      with_file_for_reading ~to_fail:true begin fun file ->
+      with_write_only_file begin fun file ->
         let buffer = Luv.Buffer.create 1 in
 
         Luv.File.read file [buffer] begin fun result ->
@@ -247,7 +248,7 @@ let tests = [
     end;
 
     "read failure: sync", `Quick, begin fun () ->
-      with_file_for_reading ~to_fail:true begin fun file ->
+      with_write_only_file begin fun file ->
         let buffer = Luv.Buffer.create 1 in
 
         Luv.File.Sync.read file [buffer]
