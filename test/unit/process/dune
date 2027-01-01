@@ -1,0 +1,13 @@
+; spawn_gc spawns true, a Unix program.
+
+(cram
+ (alias runtest-windows)
+ (deps
+   spawn_gc.exe
+ ))
+
+(executables
+ (names
+   spawn_gc
+ )
+ (libraries luv threads))

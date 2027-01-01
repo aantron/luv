@@ -179,14 +179,6 @@ let spawn
   let c_cwd = cwd |> Ctypes.(CArray.of_string) |> Ctypes.CArray.start in
   let c_path = path |> Ctypes.(CArray.of_string) |> Ctypes.CArray.start in
 
-  (* Ensure that the GC maintains handles to all the strings we're passing
-     through the duration of the call.
-
-     This is important because the runtime is released, and there is a potential
-     race condition if the GC is triggered between releasing the runtime and
-     calling [uv_spawn]. *)
-  let gc_handles = ref (Some (gc_arg_handles, gc_env_handles, c_cwd, c_path)) in
-
   let result =
     C.Functions.Process.spawn
       loop
@@ -207,7 +199,15 @@ let spawn
       gid
   in
 
-  let () = gc_handles := None in
+  (* Ensure that the GC maintains handles to all the strings we're passing
+     through the duration of the call.
+
+     This is important because the runtime is released, and there is a potential
+     race condition if the GC is triggered between releasing the runtime and
+     calling [uv_spawn]. *)
+  ignore @@ Sys.opaque_identity
+    (gc_arg_handles, gc_env_handles, c_args, c_env, c_cwd, c_path,
+     redirections);
 
   if result < 0 then begin
     Handle.close process ignore
