@@ -1,25 +1,20 @@
-(* Luv.Process.spawn passes luv_spawn memory owned by OCaml values.
-   luv_spawn releases the runtime lock around uv_spawn, so a GC can run during the call.
+(* Luv.Process.spawn passes luv_spawn memory owned by OCaml values. luv_spawn
+   releases the runtime lock around uv_spawn, so a GC can run during the call.
    If any of those values is unreachable by then, the GC can free its memory,
    and uv_spawn reads freed memory: spawn fails with EFAULT or EINVAL, or the
    process crashes.
 
-   This test spawns the Unix [true] binary many times with a large environment, while a second
-   domain runs full major collections. It prints the number of spawns, then
-   every kind of failure (spawn returning an error, or the child exiting with a
-   non-zero status) with its count.
+   This test spawns the Unix [true] binary many times with a large environment,
+   while a second thread runs full major collections. It prints the number of
+   spawns, then every kind of failure (spawn returning an error, or the child
+   exiting with a non-zero status) with its count. *)
 
-   The number of spawns can be given on the command line:
-
-     dune exec test/unit/process/spawn_gc.exe -- 3000 *)
-
-let spawns =
-  if Array.length Sys.argv > 1 then int_of_string Sys.argv.(1) else 200
+let spawns = 200
 
 let environment =
   ("PATH", "/usr/bin:/bin") ::
-  List.init 40 (fun i ->
-    Printf.sprintf "LUV_TEST_VARIABLE_%i" i, String.make 120 'x')
+  Array.to_list (Array.init 40 (fun i ->
+    Printf.sprintf "LUV_TEST_VARIABLE_%i" i, String.make 120 'x'))
 
 let completed = ref 0
 let failures = Hashtbl.create 1
@@ -29,14 +24,14 @@ let failed reason =
   Hashtbl.replace failures reason (count + 1)
 
 let () =
-  let stop = Atomic.make false in
+  let stop = ref false in
   let churn =
-    Domain.spawn begin fun () ->
-      while not (Atomic.get stop) do
+    Thread.create begin fun () ->
+      while not !stop do
         ignore (Sys.opaque_identity (Array.make 512 0));
         Gc.major ()
       done
-    end
+    end ()
   in
 
   let rec spawn index =
@@ -63,8 +58,8 @@ let () =
   spawn 0;
   ignore (Luv.Loop.run ());
 
-  Atomic.set stop true;
-  Domain.join churn;
+  stop := true;
+  Thread.join churn;
 
   let failures =
     Hashtbl.fold (fun reason count acc -> (reason, count)::acc) failures []

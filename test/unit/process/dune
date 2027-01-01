@@ -1,7 +1,7 @@
-; spawn_gc uses domains, so it needs OCaml 5. It spawns true, a Unix program; so it cannot run on Windows.
+; spawn_gc spawns true, a Unix program.
 
 (cram
- (enabled_if (and (>= %{ocaml_version} 5.0) (<> %{os_type} Win32)))
+ (alias runtest-windows)
  (deps
    spawn_gc.exe
  ))
@@ -10,5 +10,4 @@
  (names
    spawn_gc
  )
- (enabled_if (and (>= %{ocaml_version} 5.0) (<> %{os_type} Win32)))
- (libraries luv))
+ (libraries luv threads))
