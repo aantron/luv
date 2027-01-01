@@ -19,6 +19,11 @@ let () =
             prerr_string "renamed ";
           if List.mem `CHANGE events then
             prerr_string "changed ";
+          let file =
+            match file with
+            | Some file -> file
+            | None -> target
+          in
           prerr_endline file;
 
           let exit_status = Sys.command command in
