@@ -721,7 +721,7 @@ int luv_is_invalid_handle_value(uv_os_fd_t handle)
 
 int luv_is_invalid_socket_value(uv_os_sock_t socket)
 {
-    if (socket == -1)
+    if (socket == (uv_os_sock_t)-1)
         return 1;
     else
         return 0;

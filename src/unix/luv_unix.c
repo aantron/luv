@@ -21,7 +21,7 @@ CAMLprim value luv_unix_fd_to_os_fd(value unix_fd, value os_fd_storage)
     if (Descr_kind_val(unix_fd) == KIND_HANDLE)
         *os_fd = Handle_val(unix_fd);
     else
-        *os_fd = -1;
+        *os_fd = (uv_os_fd_t)-1;
 #endif
 
     return Val_unit;
@@ -37,7 +37,7 @@ CAMLprim value luv_unix_fd_to_os_socket(value unix_fd, value os_socket_storage)
     if (Descr_kind_val(unix_fd) == KIND_SOCKET)
         *os_socket = Handle_val(unix_fd);
     else
-        *os_socket = -1;
+        *os_socket = (uv_os_sock_t)-1;
 #endif
 
     return Val_unit;
