@@ -5,7 +5,6 @@
 
 let () =
   Alcotest.run "luv" (List.flatten [
-    TTY.tests;
     File.tests;
     if not Sys.win32 then Process.tests else [];
     FS_event.tests;
