@@ -134,6 +134,7 @@ struct
       let block_signal = constant "UV_LOOP_BLOCK_SIGNAL" int
       let sigprof = constant "SIGPROF" int
       let idle_time = constant "UV_METRICS_IDLE_TIME" int
+      let use_io_uring_sqpoll = constant "UV_LOOP_USE_IO_URING_SQPOLL" int
     end
 
     type t = [ `Loop ] structure

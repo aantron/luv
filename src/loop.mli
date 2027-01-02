@@ -87,6 +87,12 @@ sig
   val sigprof : int
 
   val idle_time : unit t
+
+  val use_io_uring_sqpoll : unit t
+  (** Requires Luv 1.0.0 and libuv 1.49.0.
+
+      {{!Luv.Require} Feature check}:
+      [Luv.Require.(has loop_use_io_uring_sqpoll)] *)
 end
 
 val configure : t -> 'value Option.t -> 'value -> (unit, Error.t) result

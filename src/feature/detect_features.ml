@@ -261,6 +261,8 @@ let () =
   needs 16 "if_indextoname" "See {!Luv.Network.if_indextoname}.";
   needs 38 "library_shutdown" "See {!Luv.Loop.library_shutdown}.";
   needs 12 "loop_fork" "See {!Luv.Loop.fork}.";
+  needs 49 "loop_use_io_uring_sqpoll"
+    "See {!Luv.Loop.Option.use_io_uring_sqpoll}.";
   needs 26 "maxhostnamesize" "Used internally.";
   needs 39 "metrics_idle_time" "See {!Luv.Metrics.idle_time}.";
   needs 45 "metrics_info" "See {!Luv.Metrics.info}.";
