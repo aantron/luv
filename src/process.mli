@@ -155,3 +155,29 @@ val pid : t -> int
 
     Binds {{:http://docs.libuv.org/en/v1.x/process.html#c.uv_process_get_pid}
     [uv_process_get_pid]}. *)
+
+val setup_args : string array -> unit
+(** Stores process arguments for use by {!get_title} and {!set_title}.
+
+    Must be called at most once at program startup.
+
+    Binds {{:http://docs.libuv.org/en/v1.x/misc.html#c.uv_setup_args}
+    [uv_setup_args]}.
+
+    Requires Luv 1.0.0. *)
+
+val get_title : unit -> (string, Error.t) result
+(** Retrieves the title of the current process.
+
+    Binds {{:http://docs.libuv.org/en/v1.x/misc.html#c.uv_get_process_title}
+    [uv_get_process_title]}. Requires {!setup_args} on Unix.
+
+    Requires Luv 1.0.0. *)
+
+val set_title : string -> (unit, Error.t) result
+(** Sets the title of the current process.
+
+    Binds {{:http://docs.libuv.org/en/v1.x/misc.html#c.uv_set_process_title}
+    [uv_set_process_title]}. Requires {!setup_args} on Unix.
+
+    Requires Luv 1.0.0. *)

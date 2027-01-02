@@ -221,6 +221,9 @@ int luv_spawn(
     int uid,
     int gid);
 
+// Needs to move strings from arguments into contiguous storage.
+CAMLprim value luv_setup_args(value process_arguments);
+
 // File descriptor validity checks. These are used only by Luv.Unix. However,
 // because they are exposed in OCaml through Ctypes, it is convenient to have
 // them here. They don't introduce a dependency on Unix. THe rest of the file

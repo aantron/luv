@@ -711,6 +711,54 @@ int luv_spawn(
     return result;
 }
 
+// The libuv implementation requires contiguous storage for the strings
+// accessible through argv, so we write the strings from the OCaml string array
+// into such storage.
+CAMLprim value luv_setup_args(value process_arguments)
+{
+    mlsize_t argc = caml_array_length(process_arguments);
+    mlsize_t index;
+    size_t pointer_table_size = (argc + 1) * sizeof(char*);
+
+    size_t total_size = pointer_table_size;
+    for (index = 0; index < argc; ++index)
+        total_size += caml_string_length(Field(process_arguments, index)) + 1;
+
+    char** argv = malloc(total_size);
+    if (argv == NULL)
+        return Val_false;
+
+    char* strings_cursor = (char*)argv + pointer_table_size;
+    for (index = 0; index < argc; ++index) {
+        value argument = Field(process_arguments, index);
+
+        size_t length = caml_string_length(argument);
+
+        memcpy(strings_cursor, String_val(argument), length);
+        strings_cursor[length] = '\0';
+
+        argv[index] = strings_cursor;
+
+        strings_cursor += length + 1;
+    }
+    argv[argc] = NULL;
+
+    uv_setup_args((int)argc, argv);
+
+    // We don't free argv because pointers into it are retained by libuv. This
+    // function should be called at most once. If it is called multiple times,
+    // this lack of free will lead to a memory leak. However, this may also
+    // interact with uv_setup_args failing internally to allocate in libuv,
+    // which condition is not reported by uv_setup_args up to luv_setup_args,
+    // causing libuv to retain pointers into an older argv without us being able
+    // to detect it. This is extremely improbable as it requires both
+    // out-of-memory in libuv and the user violating the requirement to call
+    // this only once, but, should it occur, we prefer a memory leak to pointers
+    // into freed memory.
+
+    return Val_true;
+}
+
 int luv_is_invalid_handle_value(uv_os_fd_t handle)
 {
     if (handle == (uv_os_fd_t)-1)

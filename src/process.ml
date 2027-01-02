@@ -228,3 +228,23 @@ let kill_pid ~pid signal =
 
 let pid =
   C.Functions.Process.get_pid
+
+external setup_args_helper : string array -> bool = "luv_setup_args"
+
+let setup_args arguments =
+  if not (setup_args_helper arguments) then
+    raise Out_of_memory
+
+let get_title () =
+  let length = 32 * 1024 in
+  let buffer = Bytes.create length in
+  C.Functions.Process.get_process_title
+    (Ctypes.ocaml_bytes_start buffer) (Unsigned.Size_t.of_int length)
+  |> Error.to_result_f @@ fun () ->
+  let length = Bytes.index buffer '\000' in
+  Bytes.sub_string buffer 0 length
+
+let set_title title =
+  C.Functions.Process.set_process_title
+    (Ctypes.ocaml_string_start title)
+  |> Error.to_result ()

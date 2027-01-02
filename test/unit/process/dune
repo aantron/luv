@@ -4,10 +4,12 @@
  (alias runtest-windows)
  (deps
    spawn_gc.exe
+   process_title.exe
  ))
 
 (executables
  (names
    spawn_gc
+   process_title
  )
  (libraries luv threads))

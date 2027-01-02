@@ -1253,6 +1253,14 @@ struct
     let get_pid =
       foreign "uv_process_get_pid"
         (ptr t @-> returning int)
+
+    let get_process_title =
+      foreign "uv_get_process_title"
+        (ocaml_bytes @-> size_t @-> returning error_code)
+
+    let set_process_title =
+      foreign "uv_set_process_title"
+        (ocaml_string @-> returning error_code)
   end
 
   module FS_event =
