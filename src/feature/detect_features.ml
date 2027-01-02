@@ -316,6 +316,7 @@ let () =
   needs 37 "udp_recvmmsg" "See {!Luv.UDP.init}.";
   needs 49 "udp_reuseport" "See {!Luv.UDP.bind}.";
   needs 32 "udp_set_source_membership" "See {!Luv.UDP.set_source_membership}.";
+  needs 50 "udp_try_send2" "See {!Luv.UDP.try_send2}.";
   needs 39 "udp_using_recvmmsg" "See {!Luv.UDP.using_recvmmsg}.";
   needs 47 "utf_16" "See {!Luv.String}.";
 

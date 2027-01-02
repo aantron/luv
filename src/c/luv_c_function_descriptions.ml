@@ -1174,6 +1174,16 @@ struct
         (ptr t @-> ptr Types.Buf.t @-> uint @-> ptr Types.Sockaddr.t @->
           returning error_code)
 
+    let try_send2 =
+      foreign "uv_udp_try_send2"
+        (ptr t @->
+         uint @->
+         ptr (ptr Types.Buf.t) @->
+         ptr uint @->
+         ptr (ptr Types.Sockaddr.t) @->
+         uint @->
+          returning error_code)
+
     let recv_trampoline =
       static_funptr
         Ctypes.(

@@ -853,4 +853,15 @@
     {
         return UV_ENOSYS;
     }
+
+    static int uv_udp_try_send2(
+        uv_udp_t *handle,
+        unsigned int count,
+        uv_buf_t *bufs[],
+        unsigned int nbufs[],
+        struct sockaddr *addrs[],
+        unsigned int flags)
+    {
+        return UV_ENOSYS;
+    }
 #endif
