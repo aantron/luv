@@ -256,6 +256,7 @@ let () =
   needs 45 "getaffinity" "See {!Luv.Thread.getaffinity}";
   needs 45 "getcpu" "See {!Luv.Thread.getcpu}.";
   needs 48 "getpriority" "See {!Luv.Thread.getpriority}.";
+  needs 50 "getrusage_thread" "See {!Luv.Resource.getrusage_thread}.";
   needs 28 "gettimeofday" "See {!Luv.Time.gettimeofday}.";
   needs 16 "if_indextoiid" "See {!Luv.Network.if_indextoiid}.";
   needs 16 "if_indextoname" "See {!Luv.Network.if_indextoname}.";

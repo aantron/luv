@@ -864,4 +864,9 @@
     {
         return UV_ENOSYS;
     }
+
+    static int uv_getrusage_thread(uv_rusage_t *rusage)
+    {
+        return UV_ENOSYS;
+    }
 #endif

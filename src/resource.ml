@@ -88,9 +88,9 @@ let load_timeval c_timeval =
     usec = Ctypes.getf c_timeval C.Types.Resource.Timeval.usec;
   }
 
-let getrusage () =
+let getrusage_general c_function =
   let c_rusage = Ctypes.make C.Types.Resource.Rusage.t in
-  C.Functions.Resource.getrusage (Ctypes.addr c_rusage)
+  c_function (Ctypes.addr c_rusage)
   |> Error.to_result_f @@ fun () ->
   let module RU = C.Types.Resource.Rusage in
   let field name = Ctypes.getf c_rusage name in
@@ -112,3 +112,9 @@ let getrusage () =
     nvcsw = field RU.nvcsw;
     nivcsw = field RU.nivcsw;
   }
+
+let getrusage () =
+  getrusage_general C.Functions.Resource.getrusage
+
+let getrusage_thread () =
+  getrusage_general C.Functions.Resource.getrusage_thread

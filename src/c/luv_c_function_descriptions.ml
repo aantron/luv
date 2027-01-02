@@ -1774,6 +1774,10 @@ struct
     let getrusage =
       foreign "uv_getrusage"
         (ptr Types.Resource.Rusage.t @-> returning error_code)
+
+    let getrusage_thread =
+      foreign "uv_getrusage_thread"
+        (ptr Types.Resource.Rusage.t @-> returning error_code)
   end
 
   module Pid =

@@ -128,3 +128,12 @@ val getrusage : unit -> (rusage, Error.t) result
 
     See {{:http://man7.org/linux/man-pages/man3/getrusage.3p.html}
     [getrusage(3p)]}. *)
+
+val getrusage_thread : unit -> (rusage, Error.t) result
+(** Binds
+    {{:http://docs.libuv.org/en/v1.x/misc.html#c.uv_getrusage_thread}
+    [uv_getrusage_thread]}.
+
+    Requires Luv 1.0.0 and libuv 1.50.0.
+
+    {{!Luv.Require} Feature check}: [Luv.Require.(has getrusage_thread)] *)
