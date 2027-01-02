@@ -1503,6 +1503,14 @@ struct
       foreign "uv_thread_equal"
         (ptr t @-> ptr t @-> returning bool)
 
+    let setname =
+      foreign "uv_thread_setname"
+        (ocaml_string @-> returning error_code)
+
+    let getname =
+      foreign "uv_thread_getname"
+        (ptr t @-> ocaml_bytes @-> size_t @-> returning error_code)
+
     let setpriority =
       foreign "uv_thread_setpriority"
         (t @-> int @-> returning error_code)

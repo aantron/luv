@@ -843,4 +843,14 @@
     {
         return UV_ENOSYS;
     }
+
+    static int uv_thread_setname(const char *name)
+    {
+        return UV_ENOSYS;
+    }
+
+    static int uv_thread_getname(uv_thread_t *tid, char *name, size_t size)
+    {
+        return UV_ENOSYS;
+    }
 #endif

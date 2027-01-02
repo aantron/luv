@@ -76,6 +76,32 @@ val join : t -> (unit, Error.t) result
     {{:http://man7.org/linux/man-pages/man3/pthread_join.3p.html}
     [pthread_join(3p)]}. *)
 
+val setname : string -> (unit, Error.t) result
+(** Sets the name of the current thread.
+
+    Binds
+    {{:https://docs.libuv.org/en/v1.x/threading.html#c.uv_thread_setname}
+    [uv_thread_setname]}. See
+    {{:https://man7.org/linux/man-pages/man3/pthread_setname_np.3.html}
+    [pthread_setname_np(3)]}.
+
+    Requires Luv 1.0.0 and libuv 1.50.0.
+
+    {{!Luv.Require} Feature check}: [Luv.Require.(has thread_setname)] *)
+
+val getname : t -> (string, Error.t) result
+(** Gets the name of the given thread.
+
+    Binds
+    {{:https://docs.libuv.org/en/v1.x/threading.html#c.uv_thread_getname}
+    [uv_thread_getname]}. See
+    {{:https://man7.org/linux/man-pages/man3/pthread_getname_np.3.html}
+    [pthread_getname_np(3)]}.
+
+    Requires Luv 1.0.0 and libuv 1.50.0.
+
+    {{!Luv.Require} Feature check}: [Luv.Require.(has thread_getname)] *)
+
 (** Constants for use with {!Luv.Thread.setpriority}. *)
 module Priority :
 sig
