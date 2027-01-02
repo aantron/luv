@@ -696,6 +696,7 @@ struct
       let mmsg_chunk = constant "UV_UDP_MMSG_CHUNK" int
       let mmsg_free = constant "UV_UDP_MMSG_FREE" int
       let linux_recverr = constant "UV_UDP_LINUX_RECVERR" int
+      let reuseport = constant "UV_UDP_REUSEPORT" int
       let recvmmsg = constant "UV_UDP_RECVMMSG" int
     end
 

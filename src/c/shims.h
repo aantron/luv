@@ -834,4 +834,5 @@
 
 #if UV_VERSION_MAJOR == 1 && UV_VERSION_MINOR < 49
     #define UV_TCP_REUSEPORT 0
+    #define UV_UDP_REUSEPORT 0
 #endif

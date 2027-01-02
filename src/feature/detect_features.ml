@@ -309,6 +309,7 @@ let () =
   needs 35 "udp_mmsg_chunk" "See [`MMSG_CHUNK] in {!Luv.UDP.Recv_flag.t}.";
   needs 40 "udp_mmsg_free" "See [`MMSG_FREE] in {!Luv.UDP.Recv_flag.t}.";
   needs 37 "udp_recvmmsg" "See {!Luv.UDP.init}.";
+  needs 49 "udp_reuseport" "See {!Luv.UDP.bind}.";
   needs 32 "udp_set_source_membership" "See {!Luv.UDP.set_source_membership}.";
   needs 39 "udp_using_recvmmsg" "See {!Luv.UDP.using_recvmmsg}.";
   needs 47 "utf_16" "See {!Luv.String}.";
