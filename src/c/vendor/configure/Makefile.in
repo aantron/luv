@@ -246,6 +246,7 @@ check_PROGRAMS = test/run-tests$(EXEEXT)
 @DARWIN_TRUE@am__append_29 = src/unix/bsd-ifaddrs.c \
 @DARWIN_TRUE@                    src/unix/darwin-proctitle.c \
 @DARWIN_TRUE@                    src/unix/darwin-stub.h \
+@DARWIN_TRUE@                    src/unix/darwin-syscalls.h \
 @DARWIN_TRUE@                    src/unix/darwin.c \
 @DARWIN_TRUE@                    src/unix/fsevents.c \
 @DARWIN_TRUE@                    src/unix/kqueue.c \
@@ -434,13 +435,14 @@ am__libuv_la_SOURCES_DIST = src/fs-poll.c src/heap-inl.h src/idna.c \
 	src/unix/posix-hrtime.c src/unix/procfs-exepath.c \
 	src/unix/sysinfo-loadavg.c src/unix/sysinfo-memory.c \
 	src/unix/darwin-proctitle.c src/unix/darwin-stub.h \
-	src/unix/darwin.c src/unix/fsevents.c src/unix/kqueue.c \
-	src/unix/proctitle.c src/unix/random-getentropy.c \
-	src/unix/bsd-proctitle.c src/unix/freebsd.c \
-	src/unix/random-getrandom.c src/unix/haiku.c src/unix/hurd.c \
-	src/unix/linux.c src/unix/random-sysctl-linux.c \
-	src/unix/netbsd.c src/unix/openbsd.c src/unix/sunos.c \
-	src/unix/os390.c src/unix/os390-syscalls.c
+	src/unix/darwin-syscalls.h src/unix/darwin.c \
+	src/unix/fsevents.c src/unix/kqueue.c src/unix/proctitle.c \
+	src/unix/random-getentropy.c src/unix/bsd-proctitle.c \
+	src/unix/freebsd.c src/unix/random-getrandom.c \
+	src/unix/haiku.c src/unix/hurd.c src/unix/linux.c \
+	src/unix/random-sysctl-linux.c src/unix/netbsd.c \
+	src/unix/openbsd.c src/unix/sunos.c src/unix/os390.c \
+	src/unix/os390-syscalls.c
 am__dirstamp = $(am__leading_dot)dirstamp
 @WINNT_TRUE@am__objects_1 = src/win/libuv_la-async.lo \
 @WINNT_TRUE@	src/win/libuv_la-core.lo \
@@ -594,7 +596,8 @@ am__test_run_tests_SOURCES_DIST = test/blackhole-server.c \
 	test/test-getsockname.c test/test-gettimeofday.c \
 	test/test-handle-fileno.c test/test-homedir.c \
 	test/test-hrtime.c test/test-idle.c test/test-idna.c \
-	test/test-ip4-addr.c test/test-ip6-addr.c test/test-ip-name.c \
+	test/test-iouring-pollhup.c test/test-ip4-addr.c \
+	test/test-ip6-addr.c test/test-ip-name.c \
 	test/test-ipc-heavy-traffic-deadlock-bug.c \
 	test/test-ipc-send-recv.c test/test-ipc.c test/test-list.h \
 	test/test-loop-handles.c test/test-loop-alive.c \
@@ -638,8 +641,8 @@ am__test_run_tests_SOURCES_DIST = test/blackhole-server.c \
 	test/test-tcp-connect-error.c test/test-tcp-connect-timeout.c \
 	test/test-tcp-connect6-error.c test/test-tcp-flags.c \
 	test/test-tcp-open.c test/test-tcp-read-stop.c \
-	test/test-tcp-read-stop-start.c test/test-tcp-rst.c \
-	test/test-tcp-shutdown-after-write.c \
+	test/test-tcp-reuseport.c test/test-tcp-read-stop-start.c \
+	test/test-tcp-rst.c test/test-tcp-shutdown-after-write.c \
 	test/test-tcp-unexpected-read.c test/test-tcp-oob.c \
 	test/test-tcp-write-to-half-open-connection.c \
 	test/test-tcp-write-after-connect.c test/test-tcp-writealot.c \
@@ -665,10 +668,10 @@ am__test_run_tests_SOURCES_DIST = test/blackhole-server.c \
 	test/test-udp-send-hang-loop.c test/test-udp-send-immediate.c \
 	test/test-udp-sendmmsg-error.c \
 	test/test-udp-send-unreachable.c test/test-udp-try-send.c \
-	test/test-udp-recv-in-a-row.c test/test-uname.c \
-	test/test-walk-handles.c test/test-watcher-cross-stop.c \
-	test/runner-win.c test/runner-win.h test/runner-unix.c \
-	test/runner-unix.h
+	test/test-udp-recv-in-a-row.c test/test-udp-reuseport.c \
+	test/test-uname.c test/test-walk-handles.c \
+	test/test-watcher-cross-stop.c test/runner-win.c \
+	test/runner-win.h test/runner-unix.c test/runner-unix.h
 @WINNT_TRUE@am__objects_17 = test/run_tests-runner-win.$(OBJEXT)
 @WINNT_FALSE@am__objects_18 = test/run_tests-runner-unix.$(OBJEXT)
 am_test_run_tests_OBJECTS = test/run_tests-blackhole-server.$(OBJEXT) \
@@ -718,6 +721,7 @@ am_test_run_tests_OBJECTS = test/run_tests-blackhole-server.$(OBJEXT) \
 	test/run_tests-test-hrtime.$(OBJEXT) \
 	test/run_tests-test-idle.$(OBJEXT) \
 	test/run_tests-test-idna.$(OBJEXT) \
+	test/run_tests-test-iouring-pollhup.$(OBJEXT) \
 	test/run_tests-test-ip4-addr.$(OBJEXT) \
 	test/run_tests-test-ip6-addr.$(OBJEXT) \
 	test/run_tests-test-ip-name.$(OBJEXT) \
@@ -794,6 +798,7 @@ am_test_run_tests_OBJECTS = test/run_tests-blackhole-server.$(OBJEXT) \
 	test/run_tests-test-tcp-flags.$(OBJEXT) \
 	test/run_tests-test-tcp-open.$(OBJEXT) \
 	test/run_tests-test-tcp-read-stop.$(OBJEXT) \
+	test/run_tests-test-tcp-reuseport.$(OBJEXT) \
 	test/run_tests-test-tcp-read-stop-start.$(OBJEXT) \
 	test/run_tests-test-tcp-rst.$(OBJEXT) \
 	test/run_tests-test-tcp-shutdown-after-write.$(OBJEXT) \
@@ -843,6 +848,7 @@ am_test_run_tests_OBJECTS = test/run_tests-blackhole-server.$(OBJEXT) \
 	test/run_tests-test-udp-send-unreachable.$(OBJEXT) \
 	test/run_tests-test-udp-try-send.$(OBJEXT) \
 	test/run_tests-test-udp-recv-in-a-row.$(OBJEXT) \
+	test/run_tests-test-udp-reuseport.$(OBJEXT) \
 	test/run_tests-test-uname.$(OBJEXT) \
 	test/run_tests-test-walk-handles.$(OBJEXT) \
 	test/run_tests-test-watcher-cross-stop.$(OBJEXT) \
@@ -1001,6 +1007,7 @@ am__depfiles_remade = src/$(DEPDIR)/libuv_la-fs-poll.Plo \
 	test/$(DEPDIR)/run_tests-test-hrtime.Po \
 	test/$(DEPDIR)/run_tests-test-idle.Po \
 	test/$(DEPDIR)/run_tests-test-idna.Po \
+	test/$(DEPDIR)/run_tests-test-iouring-pollhup.Po \
 	test/$(DEPDIR)/run_tests-test-ip-name.Po \
 	test/$(DEPDIR)/run_tests-test-ip4-addr.Po \
 	test/$(DEPDIR)/run_tests-test-ip6-addr.Po \
@@ -1079,6 +1086,7 @@ am__depfiles_remade = src/$(DEPDIR)/libuv_la-fs-poll.Plo \
 	test/$(DEPDIR)/run_tests-test-tcp-open.Po \
 	test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Po \
 	test/$(DEPDIR)/run_tests-test-tcp-read-stop.Po \
+	test/$(DEPDIR)/run_tests-test-tcp-reuseport.Po \
 	test/$(DEPDIR)/run_tests-test-tcp-rst.Po \
 	test/$(DEPDIR)/run_tests-test-tcp-shutdown-after-write.Po \
 	test/$(DEPDIR)/run_tests-test-tcp-try-write-error.Po \
@@ -1120,6 +1128,7 @@ am__depfiles_remade = src/$(DEPDIR)/libuv_la-fs-poll.Plo \
 	test/$(DEPDIR)/run_tests-test-udp-open.Po \
 	test/$(DEPDIR)/run_tests-test-udp-options.Po \
 	test/$(DEPDIR)/run_tests-test-udp-recv-in-a-row.Po \
+	test/$(DEPDIR)/run_tests-test-udp-reuseport.Po \
 	test/$(DEPDIR)/run_tests-test-udp-send-and-recv.Po \
 	test/$(DEPDIR)/run_tests-test-udp-send-hang-loop.Po \
 	test/$(DEPDIR)/run_tests-test-udp-send-immediate.Po \
@@ -1422,8 +1431,9 @@ test_run_tests_SOURCES = test/blackhole-server.c test/echo-server.c \
 	test/test-getnameinfo.c test/test-getsockname.c \
 	test/test-gettimeofday.c test/test-handle-fileno.c \
 	test/test-homedir.c test/test-hrtime.c test/test-idle.c \
-	test/test-idna.c test/test-ip4-addr.c test/test-ip6-addr.c \
-	test/test-ip-name.c test/test-ipc-heavy-traffic-deadlock-bug.c \
+	test/test-idna.c test/test-iouring-pollhup.c \
+	test/test-ip4-addr.c test/test-ip6-addr.c test/test-ip-name.c \
+	test/test-ipc-heavy-traffic-deadlock-bug.c \
 	test/test-ipc-send-recv.c test/test-ipc.c test/test-list.h \
 	test/test-loop-handles.c test/test-loop-alive.c \
 	test/test-loop-close.c test/test-loop-stop.c \
@@ -1466,8 +1476,8 @@ test_run_tests_SOURCES = test/blackhole-server.c test/echo-server.c \
 	test/test-tcp-connect-error.c test/test-tcp-connect-timeout.c \
 	test/test-tcp-connect6-error.c test/test-tcp-flags.c \
 	test/test-tcp-open.c test/test-tcp-read-stop.c \
-	test/test-tcp-read-stop-start.c test/test-tcp-rst.c \
-	test/test-tcp-shutdown-after-write.c \
+	test/test-tcp-reuseport.c test/test-tcp-read-stop-start.c \
+	test/test-tcp-rst.c test/test-tcp-shutdown-after-write.c \
 	test/test-tcp-unexpected-read.c test/test-tcp-oob.c \
 	test/test-tcp-write-to-half-open-connection.c \
 	test/test-tcp-write-after-connect.c test/test-tcp-writealot.c \
@@ -1493,9 +1503,10 @@ test_run_tests_SOURCES = test/blackhole-server.c test/echo-server.c \
 	test/test-udp-send-hang-loop.c test/test-udp-send-immediate.c \
 	test/test-udp-sendmmsg-error.c \
 	test/test-udp-send-unreachable.c test/test-udp-try-send.c \
-	test/test-udp-recv-in-a-row.c test/test-uname.c \
-	test/test-walk-handles.c test/test-watcher-cross-stop.c \
-	$(am__append_9) $(am__append_10)
+	test/test-udp-recv-in-a-row.c test/test-udp-reuseport.c \
+	test/test-uname.c test/test-walk-handles.c \
+	test/test-watcher-cross-stop.c $(am__append_9) \
+	$(am__append_10)
 test_run_tests_LDADD = libuv.la
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = @PACKAGE_NAME@.pc
@@ -1871,6 +1882,8 @@ test/run_tests-test-idle.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-idna.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
+test/run_tests-test-iouring-pollhup.$(OBJEXT): test/$(am__dirstamp) \
+	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-ip4-addr.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-ip6-addr.$(OBJEXT): test/$(am__dirstamp) \
@@ -2023,6 +2036,8 @@ test/run_tests-test-tcp-open.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-tcp-read-stop.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
+test/run_tests-test-tcp-reuseport.$(OBJEXT): test/$(am__dirstamp) \
+	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-tcp-read-stop-start.$(OBJEXT):  \
 	test/$(am__dirstamp) test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-tcp-rst.$(OBJEXT): test/$(am__dirstamp) \
@@ -2120,6 +2135,8 @@ test/run_tests-test-udp-send-unreachable.$(OBJEXT):  \
 test/run_tests-test-udp-try-send.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-udp-recv-in-a-row.$(OBJEXT): test/$(am__dirstamp) \
+	test/$(DEPDIR)/$(am__dirstamp)
+test/run_tests-test-udp-reuseport.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-uname.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
@@ -2282,6 +2299,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-hrtime.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-idle.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-idna.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-iouring-pollhup.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-ip-name.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-ip4-addr.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-ip6-addr.Po@am__quote@ # am--include-marker
@@ -2360,6 +2378,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-open.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-read-stop.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-reuseport.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-rst.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-shutdown-after-write.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-tcp-try-write-error.Po@am__quote@ # am--include-marker
@@ -2401,6 +2420,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-open.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-options.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-recv-in-a-row.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-reuseport.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-send-and-recv.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-send-hang-loop.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-udp-send-immediate.Po@am__quote@ # am--include-marker
@@ -3687,6 +3707,20 @@ test/run_tests-test-idna.obj: test/test-idna.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-idna.obj `if test -f 'test/test-idna.c'; then $(CYGPATH_W) 'test/test-idna.c'; else $(CYGPATH_W) '$(srcdir)/test/test-idna.c'; fi`
 
+test/run_tests-test-iouring-pollhup.o: test/test-iouring-pollhup.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-iouring-pollhup.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-iouring-pollhup.Tpo -c -o test/run_tests-test-iouring-pollhup.o `test -f 'test/test-iouring-pollhup.c' || echo '$(srcdir)/'`test/test-iouring-pollhup.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-iouring-pollhup.Tpo test/$(DEPDIR)/run_tests-test-iouring-pollhup.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-iouring-pollhup.c' object='test/run_tests-test-iouring-pollhup.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-iouring-pollhup.o `test -f 'test/test-iouring-pollhup.c' || echo '$(srcdir)/'`test/test-iouring-pollhup.c
+
+test/run_tests-test-iouring-pollhup.obj: test/test-iouring-pollhup.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-iouring-pollhup.obj -MD -MP -MF test/$(DEPDIR)/run_tests-test-iouring-pollhup.Tpo -c -o test/run_tests-test-iouring-pollhup.obj `if test -f 'test/test-iouring-pollhup.c'; then $(CYGPATH_W) 'test/test-iouring-pollhup.c'; else $(CYGPATH_W) '$(srcdir)/test/test-iouring-pollhup.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-iouring-pollhup.Tpo test/$(DEPDIR)/run_tests-test-iouring-pollhup.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-iouring-pollhup.c' object='test/run_tests-test-iouring-pollhup.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-iouring-pollhup.obj `if test -f 'test/test-iouring-pollhup.c'; then $(CYGPATH_W) 'test/test-iouring-pollhup.c'; else $(CYGPATH_W) '$(srcdir)/test/test-iouring-pollhup.c'; fi`
+
 test/run_tests-test-ip4-addr.o: test/test-ip4-addr.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-ip4-addr.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-ip4-addr.Tpo -c -o test/run_tests-test-ip4-addr.o `test -f 'test/test-ip4-addr.c' || echo '$(srcdir)/'`test/test-ip4-addr.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-ip4-addr.Tpo test/$(DEPDIR)/run_tests-test-ip4-addr.Po
@@ -4751,6 +4785,20 @@ test/run_tests-test-tcp-read-stop.obj: test/test-tcp-read-stop.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-tcp-read-stop.obj `if test -f 'test/test-tcp-read-stop.c'; then $(CYGPATH_W) 'test/test-tcp-read-stop.c'; else $(CYGPATH_W) '$(srcdir)/test/test-tcp-read-stop.c'; fi`
 
+test/run_tests-test-tcp-reuseport.o: test/test-tcp-reuseport.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-tcp-reuseport.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-tcp-reuseport.Tpo -c -o test/run_tests-test-tcp-reuseport.o `test -f 'test/test-tcp-reuseport.c' || echo '$(srcdir)/'`test/test-tcp-reuseport.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-tcp-reuseport.Tpo test/$(DEPDIR)/run_tests-test-tcp-reuseport.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-tcp-reuseport.c' object='test/run_tests-test-tcp-reuseport.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-tcp-reuseport.o `test -f 'test/test-tcp-reuseport.c' || echo '$(srcdir)/'`test/test-tcp-reuseport.c
+
+test/run_tests-test-tcp-reuseport.obj: test/test-tcp-reuseport.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-tcp-reuseport.obj -MD -MP -MF test/$(DEPDIR)/run_tests-test-tcp-reuseport.Tpo -c -o test/run_tests-test-tcp-reuseport.obj `if test -f 'test/test-tcp-reuseport.c'; then $(CYGPATH_W) 'test/test-tcp-reuseport.c'; else $(CYGPATH_W) '$(srcdir)/test/test-tcp-reuseport.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-tcp-reuseport.Tpo test/$(DEPDIR)/run_tests-test-tcp-reuseport.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-tcp-reuseport.c' object='test/run_tests-test-tcp-reuseport.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-tcp-reuseport.obj `if test -f 'test/test-tcp-reuseport.c'; then $(CYGPATH_W) 'test/test-tcp-reuseport.c'; else $(CYGPATH_W) '$(srcdir)/test/test-tcp-reuseport.c'; fi`
+
 test/run_tests-test-tcp-read-stop-start.o: test/test-tcp-read-stop-start.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-tcp-read-stop-start.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Tpo -c -o test/run_tests-test-tcp-read-stop-start.o `test -f 'test/test-tcp-read-stop-start.c' || echo '$(srcdir)/'`test/test-tcp-read-stop-start.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Tpo test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Po
@@ -5437,6 +5485,20 @@ test/run_tests-test-udp-recv-in-a-row.obj: test/test-udp-recv-in-a-row.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-udp-recv-in-a-row.obj `if test -f 'test/test-udp-recv-in-a-row.c'; then $(CYGPATH_W) 'test/test-udp-recv-in-a-row.c'; else $(CYGPATH_W) '$(srcdir)/test/test-udp-recv-in-a-row.c'; fi`
 
+test/run_tests-test-udp-reuseport.o: test/test-udp-reuseport.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-udp-reuseport.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-udp-reuseport.Tpo -c -o test/run_tests-test-udp-reuseport.o `test -f 'test/test-udp-reuseport.c' || echo '$(srcdir)/'`test/test-udp-reuseport.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-udp-reuseport.Tpo test/$(DEPDIR)/run_tests-test-udp-reuseport.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-udp-reuseport.c' object='test/run_tests-test-udp-reuseport.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-udp-reuseport.o `test -f 'test/test-udp-reuseport.c' || echo '$(srcdir)/'`test/test-udp-reuseport.c
+
+test/run_tests-test-udp-reuseport.obj: test/test-udp-reuseport.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-udp-reuseport.obj -MD -MP -MF test/$(DEPDIR)/run_tests-test-udp-reuseport.Tpo -c -o test/run_tests-test-udp-reuseport.obj `if test -f 'test/test-udp-reuseport.c'; then $(CYGPATH_W) 'test/test-udp-reuseport.c'; else $(CYGPATH_W) '$(srcdir)/test/test-udp-reuseport.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-udp-reuseport.Tpo test/$(DEPDIR)/run_tests-test-udp-reuseport.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-udp-reuseport.c' object='test/run_tests-test-udp-reuseport.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-udp-reuseport.obj `if test -f 'test/test-udp-reuseport.c'; then $(CYGPATH_W) 'test/test-udp-reuseport.c'; else $(CYGPATH_W) '$(srcdir)/test/test-udp-reuseport.c'; fi`
+
 test/run_tests-test-uname.o: test/test-uname.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-uname.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-uname.Tpo -c -o test/run_tests-test-uname.o `test -f 'test/test-uname.c' || echo '$(srcdir)/'`test/test-uname.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-uname.Tpo test/$(DEPDIR)/run_tests-test-uname.Po
@@ -6096,6 +6158,7 @@ distclean: distclean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-hrtime.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-idle.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-idna.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-iouring-pollhup.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-ip-name.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-ip4-addr.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-ip6-addr.Po
@@ -6174,6 +6237,7 @@ distclean: distclean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-open.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-read-stop.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-tcp-reuseport.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-rst.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-shutdown-after-write.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-try-write-error.Po
@@ -6215,6 +6279,7 @@ distclean: distclean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-open.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-options.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-recv-in-a-row.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-udp-reuseport.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-send-and-recv.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-send-hang-loop.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-send-immediate.Po
@@ -6405,6 +6470,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-hrtime.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-idle.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-idna.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-iouring-pollhup.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-ip-name.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-ip4-addr.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-ip6-addr.Po
@@ -6483,6 +6549,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-open.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-read-stop-start.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-read-stop.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-tcp-reuseport.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-rst.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-shutdown-after-write.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-tcp-try-write-error.Po
@@ -6524,6 +6591,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-open.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-options.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-recv-in-a-row.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-udp-reuseport.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-send-and-recv.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-send-hang-loop.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-udp-send-immediate.Po
