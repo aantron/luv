@@ -111,7 +111,7 @@ host_triplet = @host@
 @WINNT_TRUE@am__append_2 = include/uv/win.h include/uv/tree.h
 @WINNT_TRUE@am__append_3 = -I$(top_srcdir)/src/win \
 @WINNT_TRUE@               -DWIN32_LEAN_AND_MEAN \
-@WINNT_TRUE@               -D_WIN32_WINNT=0x0602
+@WINNT_TRUE@               -D_WIN32_WINNT=0x0A00
 
 @WINNT_TRUE@am__append_4 = src/win/async.c \
 @WINNT_TRUE@                    src/win/atomicops-inl.h \
@@ -650,11 +650,11 @@ am__test_run_tests_SOURCES_DIST = test/blackhole-server.c \
 	test/test-tcp-write-in-a-row.c test/test-tcp-try-write-error.c \
 	test/test-tcp-write-queue-order.c test/test-test-macros.c \
 	test/test-thread-equal.c test/test-thread.c \
-	test/test-thread-affinity.c test/test-thread-priority.c \
-	test/test-threadpool-cancel.c test/test-threadpool.c \
-	test/test-timer-again.c test/test-timer-from-check.c \
-	test/test-timer.c test/test-tmpdir.c \
-	test/test-tty-duplicate-key.c \
+	test/test-thread-affinity.c test/test-thread-name.c \
+	test/test-thread-priority.c test/test-threadpool-cancel.c \
+	test/test-threadpool.c test/test-timer-again.c \
+	test/test-timer-from-check.c test/test-timer.c \
+	test/test-tmpdir.c test/test-tty-duplicate-key.c \
 	test/test-tty-escape-sequence-processing.c test/test-tty.c \
 	test/test-udp-alloc-cb-fail.c test/test-udp-bind.c \
 	test/test-udp-connect.c test/test-udp-connect6.c \
@@ -816,6 +816,7 @@ am_test_run_tests_OBJECTS = test/run_tests-blackhole-server.$(OBJEXT) \
 	test/run_tests-test-thread-equal.$(OBJEXT) \
 	test/run_tests-test-thread.$(OBJEXT) \
 	test/run_tests-test-thread-affinity.$(OBJEXT) \
+	test/run_tests-test-thread-name.$(OBJEXT) \
 	test/run_tests-test-thread-priority.$(OBJEXT) \
 	test/run_tests-test-threadpool-cancel.$(OBJEXT) \
 	test/run_tests-test-threadpool.$(OBJEXT) \
@@ -1101,6 +1102,7 @@ am__depfiles_remade = src/$(DEPDIR)/libuv_la-fs-poll.Plo \
 	test/$(DEPDIR)/run_tests-test-test-macros.Po \
 	test/$(DEPDIR)/run_tests-test-thread-affinity.Po \
 	test/$(DEPDIR)/run_tests-test-thread-equal.Po \
+	test/$(DEPDIR)/run_tests-test-thread-name.Po \
 	test/$(DEPDIR)/run_tests-test-thread-priority.Po \
 	test/$(DEPDIR)/run_tests-test-thread.Po \
 	test/$(DEPDIR)/run_tests-test-threadpool-cancel.Po \
@@ -1485,11 +1487,11 @@ test_run_tests_SOURCES = test/blackhole-server.c test/echo-server.c \
 	test/test-tcp-write-in-a-row.c test/test-tcp-try-write-error.c \
 	test/test-tcp-write-queue-order.c test/test-test-macros.c \
 	test/test-thread-equal.c test/test-thread.c \
-	test/test-thread-affinity.c test/test-thread-priority.c \
-	test/test-threadpool-cancel.c test/test-threadpool.c \
-	test/test-timer-again.c test/test-timer-from-check.c \
-	test/test-timer.c test/test-tmpdir.c \
-	test/test-tty-duplicate-key.c \
+	test/test-thread-affinity.c test/test-thread-name.c \
+	test/test-thread-priority.c test/test-threadpool-cancel.c \
+	test/test-threadpool.c test/test-timer-again.c \
+	test/test-timer-from-check.c test/test-timer.c \
+	test/test-tmpdir.c test/test-tty-duplicate-key.c \
 	test/test-tty-escape-sequence-processing.c test/test-tty.c \
 	test/test-udp-alloc-cb-fail.c test/test-udp-bind.c \
 	test/test-udp-connect.c test/test-udp-connect6.c \
@@ -2072,6 +2074,8 @@ test/run_tests-test-thread.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-thread-affinity.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
+test/run_tests-test-thread-name.$(OBJEXT): test/$(am__dirstamp) \
+	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-thread-priority.$(OBJEXT): test/$(am__dirstamp) \
 	test/$(DEPDIR)/$(am__dirstamp)
 test/run_tests-test-threadpool-cancel.$(OBJEXT): test/$(am__dirstamp) \
@@ -2393,6 +2397,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-test-macros.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-thread-affinity.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-thread-equal.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-thread-name.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-thread-priority.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-thread.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@test/$(DEPDIR)/run_tests-test-threadpool-cancel.Po@am__quote@ # am--include-marker
@@ -5037,6 +5042,20 @@ test/run_tests-test-thread-affinity.obj: test/test-thread-affinity.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-thread-affinity.obj `if test -f 'test/test-thread-affinity.c'; then $(CYGPATH_W) 'test/test-thread-affinity.c'; else $(CYGPATH_W) '$(srcdir)/test/test-thread-affinity.c'; fi`
 
+test/run_tests-test-thread-name.o: test/test-thread-name.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-thread-name.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-thread-name.Tpo -c -o test/run_tests-test-thread-name.o `test -f 'test/test-thread-name.c' || echo '$(srcdir)/'`test/test-thread-name.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-thread-name.Tpo test/$(DEPDIR)/run_tests-test-thread-name.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-thread-name.c' object='test/run_tests-test-thread-name.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-thread-name.o `test -f 'test/test-thread-name.c' || echo '$(srcdir)/'`test/test-thread-name.c
+
+test/run_tests-test-thread-name.obj: test/test-thread-name.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-thread-name.obj -MD -MP -MF test/$(DEPDIR)/run_tests-test-thread-name.Tpo -c -o test/run_tests-test-thread-name.obj `if test -f 'test/test-thread-name.c'; then $(CYGPATH_W) 'test/test-thread-name.c'; else $(CYGPATH_W) '$(srcdir)/test/test-thread-name.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-thread-name.Tpo test/$(DEPDIR)/run_tests-test-thread-name.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='test/test-thread-name.c' object='test/run_tests-test-thread-name.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -c -o test/run_tests-test-thread-name.obj `if test -f 'test/test-thread-name.c'; then $(CYGPATH_W) 'test/test-thread-name.c'; else $(CYGPATH_W) '$(srcdir)/test/test-thread-name.c'; fi`
+
 test/run_tests-test-thread-priority.o: test/test-thread-priority.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_run_tests_CFLAGS) $(CFLAGS) -MT test/run_tests-test-thread-priority.o -MD -MP -MF test/$(DEPDIR)/run_tests-test-thread-priority.Tpo -c -o test/run_tests-test-thread-priority.o `test -f 'test/test-thread-priority.c' || echo '$(srcdir)/'`test/test-thread-priority.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) test/$(DEPDIR)/run_tests-test-thread-priority.Tpo test/$(DEPDIR)/run_tests-test-thread-priority.Po
@@ -6252,6 +6271,7 @@ distclean: distclean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-test-macros.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread-affinity.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread-equal.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-thread-name.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread-priority.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-threadpool-cancel.Po
@@ -6564,6 +6584,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f test/$(DEPDIR)/run_tests-test-test-macros.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread-affinity.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread-equal.Po
+	-rm -f test/$(DEPDIR)/run_tests-test-thread-name.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread-priority.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-thread.Po
 	-rm -f test/$(DEPDIR)/run_tests-test-threadpool-cancel.Po
