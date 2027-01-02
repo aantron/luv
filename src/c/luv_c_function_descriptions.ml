@@ -1174,6 +1174,16 @@ struct
         (ptr t @-> ptr Types.Buf.t @-> uint @-> ptr Types.Sockaddr.t @->
           returning error_code)
 
+    let try_send2 =
+      foreign "uv_udp_try_send2"
+        (ptr t @->
+         uint @->
+         ptr (ptr Types.Buf.t) @->
+         ptr uint @->
+         ptr (ptr Types.Sockaddr.t) @->
+         uint @->
+          returning error_code)
+
     let recv_trampoline =
       static_funptr
         Ctypes.(
@@ -1491,6 +1501,10 @@ struct
         (ptr t @-> ptr options @-> nativeint @-> nativeint @->
           returning error_code)
 
+    let detach =
+      foreign "uv_thread_detach"
+        (ptr t @-> returning error_code)
+
     let self =
       foreign "uv_thread_self"
         (void @-> returning t)
@@ -1498,6 +1512,14 @@ struct
     let equal =
       foreign "uv_thread_equal"
         (ptr t @-> ptr t @-> returning bool)
+
+    let setname =
+      foreign "uv_thread_setname"
+        (ocaml_string @-> returning error_code)
+
+    let getname =
+      foreign "uv_thread_getname"
+        (ptr t @-> ocaml_bytes @-> size_t @-> returning error_code)
 
     let setpriority =
       foreign "uv_thread_setpriority"
@@ -1751,6 +1773,10 @@ struct
 
     let getrusage =
       foreign "uv_getrusage"
+        (ptr Types.Resource.Rusage.t @-> returning error_code)
+
+    let getrusage_thread =
+      foreign "uv_getrusage_thread"
         (ptr Types.Resource.Rusage.t @-> returning error_code)
   end
 

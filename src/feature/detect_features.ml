@@ -256,6 +256,7 @@ let () =
   needs 45 "getaffinity" "See {!Luv.Thread.getaffinity}";
   needs 45 "getcpu" "See {!Luv.Thread.getcpu}.";
   needs 48 "getpriority" "See {!Luv.Thread.getpriority}.";
+  needs 50 "getrusage_thread" "See {!Luv.Resource.getrusage_thread}.";
   needs 28 "gettimeofday" "See {!Luv.Time.gettimeofday}.";
   needs 16 "if_indextoiid" "See {!Luv.Network.if_indextoiid}.";
   needs 16 "if_indextoname" "See {!Luv.Network.if_indextoname}.";
@@ -301,6 +302,9 @@ let () =
   needs  7 "tcp_init_ex" "See {!Luv.TCP.init}.";
   needs 49 "tcp_reuseport" "See {!Luv.TCP.bind}.";
   needs 40 "timer_get_due_in" "See {!Luv.Timer.get_due_in}.";
+  needs 50 "thread_detach" "See {!Luv.Thread.detach}.";
+  needs 50 "thread_getname" "See {!Luv.Thread.getname}.";
+  needs 50 "thread_setname" "See {!Luv.Thread.setname}.";
   needs 26 "thread_stack_size" "See {!Luv.Thread.create}.";
   needs 10 "translate_sys_error" "See {!Luv.Error.translate_sys_error}.";
   needs 42 "try_write2" "See {!Luv.Stream.try_write2}.";
@@ -313,6 +317,7 @@ let () =
   needs 37 "udp_recvmmsg" "See {!Luv.UDP.init}.";
   needs 49 "udp_reuseport" "See {!Luv.UDP.bind}.";
   needs 32 "udp_set_source_membership" "See {!Luv.UDP.set_source_membership}.";
+  needs 50 "udp_try_send2" "See {!Luv.UDP.try_send2}.";
   needs 39 "udp_using_recvmmsg" "See {!Luv.UDP.using_recvmmsg}.";
   needs 47 "utf_16" "See {!Luv.String}.";
 

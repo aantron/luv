@@ -837,3 +837,36 @@
     #define UV_UDP_REUSEPORT 0
     #define UV_LOOP_USE_IO_URING_SQPOLL 2
 #endif
+
+#if UV_VERSION_MAJOR == 1 && UV_VERSION_MINOR < 50
+    static int uv_thread_detach(uv_thread_t *tid)
+    {
+        return UV_ENOSYS;
+    }
+
+    static int uv_thread_setname(const char *name)
+    {
+        return UV_ENOSYS;
+    }
+
+    static int uv_thread_getname(uv_thread_t *tid, char *name, size_t size)
+    {
+        return UV_ENOSYS;
+    }
+
+    static int uv_udp_try_send2(
+        uv_udp_t *handle,
+        unsigned int count,
+        uv_buf_t *bufs[],
+        unsigned int nbufs[],
+        struct sockaddr *addrs[],
+        unsigned int flags)
+    {
+        return UV_ENOSYS;
+    }
+
+    static int uv_getrusage_thread(uv_rusage_t *rusage)
+    {
+        return UV_ENOSYS;
+    }
+#endif

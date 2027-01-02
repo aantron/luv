@@ -49,9 +49,27 @@ let create_c ?stack_size ?(argument = Nativeint.zero) f =
   C.Functions.Thread.create_c thread (make_thread_options stack_size) f argument
   |> Error.to_result thread
 
+let detach thread =
+  C.Functions.Thread.detach thread
+  |> Error.to_result ()
+
 let join thread =
   C.Blocking.Thread.join thread
   |> Error.to_result ()
+
+let setname name =
+  C.Functions.Thread.setname (Ctypes.ocaml_string_start name)
+  |> Error.to_result ()
+
+let getname thread =
+  (* Windows thread names can hold 32767 UTF-16 code units. *)
+  let length = 3 * 32767 + 1 in
+  let buffer = Bytes.create length in
+  C.Functions.Thread.getname
+    thread (Ctypes.ocaml_bytes_start buffer) (Unsigned.Size_t.of_int length)
+  |> Error.to_result_f @@ fun () ->
+  let length = Bytes.index buffer '\000' in
+  Bytes.sub_string buffer 0 length
 
 module Priority =
 struct

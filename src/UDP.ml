@@ -133,6 +133,60 @@ let try_send_general udp buffers address =
 let try_send udp buffers address =
   try_send_general udp buffers (Sockaddr.as_sockaddr address)
 
+let try_send2_general udp datagrams =
+  let datagram_count = List.length datagrams in
+  let iovecs =
+    datagrams
+    |> List.map begin fun (buffers, _) ->
+      let count = List.length buffers in
+      let iovecs = Helpers.Buf.bigstrings_to_iovecs buffers count in
+      iovecs, count
+    end
+  in
+  let c_bufs =
+    iovecs
+    |> List.map (fun (iovecs, _) -> Ctypes.CArray.start iovecs)
+    |> Ctypes.CArray.of_list (Ctypes.ptr C.Types.Buf.t)
+  in
+  let c_nbufs =
+    iovecs
+    |> List.map (fun (_, count) -> Unsigned.UInt.of_int count)
+    |> Ctypes.CArray.of_list Ctypes.uint
+  in
+  let c_addrs =
+    datagrams
+    |> List.map (fun (_, address) -> address)
+    |> Ctypes.CArray.of_list (Ctypes.ptr C.Types.Sockaddr.t)
+  in
+
+  let result =
+    C.Functions.UDP.try_send2
+      udp
+      (Unsigned.UInt.of_int datagram_count)
+      (Ctypes.CArray.start c_bufs)
+      (Ctypes.CArray.start c_nbufs)
+      (Ctypes.CArray.start c_addrs)
+      Unsigned.UInt.zero
+  in
+
+  ignore (Sys.opaque_identity datagrams);
+  ignore (Sys.opaque_identity iovecs);
+  ignore (Sys.opaque_identity c_bufs);
+  ignore (Sys.opaque_identity c_nbufs);
+  ignore (Sys.opaque_identity c_addrs);
+
+  Error.to_result result result
+
+let try_send2 udp datagrams =
+  let result =
+    datagrams
+    |> List.map (fun (buffers, address) ->
+      buffers, Sockaddr.as_sockaddr address)
+    |> try_send2_general udp
+  in
+  ignore (Sys.opaque_identity datagrams);
+  result
+
 module Recv_flag =
 struct
   type t = [
@@ -242,4 +296,9 @@ struct
 
   let try_send udp buffers =
     try_send_general udp buffers Sockaddr.null
+
+  let try_send2 udp datagrams =
+    datagrams
+    |> List.map (fun buffers -> buffers, Sockaddr.null)
+    |> try_send2_general udp
 end

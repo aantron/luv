@@ -1,8 +1,8 @@
   $ dune exec ./version.exe
-  Numeric:    1.49.2
-  String:     1.49.2
-  Hex:        0x013102
-  version (): 0x013102
+  Numeric:    1.50.0
+  String:     1.50.0
+  Hex:        0x013200
+  version (): 0x013200
   is_release: true
   suffix:     ""
 

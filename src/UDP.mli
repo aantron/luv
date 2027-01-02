@@ -156,6 +156,21 @@ val try_send : t -> Buffer.t list -> Sockaddr.t -> (unit, Error.t) result
 
     For connected UDP sockets, see {!Luv.UDP.Connected.try_send}. *)
 
+val try_send2 :
+  t -> (Buffer.t list * Sockaddr.t) list -> (int, Error.t) result
+(** Like {!Luv.UDP.try_send}, but attempts to send multiple datagrams.
+
+    Returns the number of datagrams sent. The list must not be empty.
+
+    Binds {{:http://docs.libuv.org/en/v1.x/udp.html#c.uv_udp_try_send2}
+    [uv_udp_try_send2]}.
+
+    For connected UDP sockets, see {!Luv.UDP.Connected.try_send2}.
+
+    Requires Luv 1.0.0 and libuv 1.50.0.
+
+    {{!Luv.Require} Feature check}: [Luv.Require.(has udp_try_send2)] *)
+
 (** Binds {{:http://docs.libuv.org/en/v1.x/udp.html#c.uv_udp_flags}
     [uv_udp_flags]}. *)
 module Recv_flag :
@@ -286,4 +301,15 @@ sig
 
       Binds {{:http://docs.libuv.org/en/v1.x/udp.html#c.uv_udp_try_send}
       [uv_udp_try_send]}. *)
+
+  val try_send2 : t -> Buffer.t list list -> (int, Error.t) result
+  (** Like {!Luv.UDP.try_send2}, but the remote address used is the peer
+      address assigned to the socket.
+
+      Binds {{:http://docs.libuv.org/en/v1.x/udp.html#c.uv_udp_try_send2}
+      [uv_udp_try_send2]}.
+
+      Requires Luv 1.0.0 and libuv 1.50.0.
+
+      {{!Luv.Require} Feature check}: [Luv.Require.(has udp_try_send2)] *)
 end
