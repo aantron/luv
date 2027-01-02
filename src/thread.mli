@@ -55,6 +55,19 @@ val create_c :
 
     {{!Luv.Require} Feature check}: [Luv.Require.(has thread_stack_size)] *)
 
+val detach : t -> (unit, Error.t) result
+(** Detaches the given thread.
+
+    Binds
+    {{:https://docs.libuv.org/en/v1.x/threading.html#c.uv_thread_detach}
+    [uv_thread_detach]}. See
+    {{:https://man7.org/linux/man-pages/man3/pthread_detach.3p.html}
+    [pthread_detach(3p)]}.
+
+    Requires Luv 1.0.0 and libuv 1.50.0.
+
+    {{!Luv.Require} Feature check}: [Luv.Require.(has thread_detach)] *)
+
 val join : t -> (unit, Error.t) result
 (** Waits for the given thread to terminate.
 

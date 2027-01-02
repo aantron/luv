@@ -49,6 +49,10 @@ let create_c ?stack_size ?(argument = Nativeint.zero) f =
   C.Functions.Thread.create_c thread (make_thread_options stack_size) f argument
   |> Error.to_result thread
 
+let detach thread =
+  C.Functions.Thread.detach thread
+  |> Error.to_result ()
+
 let join thread =
   C.Blocking.Thread.join thread
   |> Error.to_result ()

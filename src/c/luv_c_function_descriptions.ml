@@ -1491,6 +1491,10 @@ struct
         (ptr t @-> ptr options @-> nativeint @-> nativeint @->
           returning error_code)
 
+    let detach =
+      foreign "uv_thread_detach"
+        (ptr t @-> returning error_code)
+
     let self =
       foreign "uv_thread_self"
         (void @-> returning t)

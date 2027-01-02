@@ -301,6 +301,7 @@ let () =
   needs  7 "tcp_init_ex" "See {!Luv.TCP.init}.";
   needs 49 "tcp_reuseport" "See {!Luv.TCP.bind}.";
   needs 40 "timer_get_due_in" "See {!Luv.Timer.get_due_in}.";
+  needs 50 "thread_detach" "See {!Luv.Thread.detach}.";
   needs 26 "thread_stack_size" "See {!Luv.Thread.create}.";
   needs 10 "translate_sys_error" "See {!Luv.Error.translate_sys_error}.";
   needs 42 "try_write2" "See {!Luv.Stream.try_write2}.";

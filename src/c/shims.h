@@ -837,3 +837,10 @@
     #define UV_UDP_REUSEPORT 0
     #define UV_LOOP_USE_IO_URING_SQPOLL 2
 #endif
+
+#if UV_VERSION_MAJOR == 1 && UV_VERSION_MINOR < 50
+    static int uv_thread_detach(uv_thread_t *tid)
+    {
+        return UV_ENOSYS;
+    }
+#endif
