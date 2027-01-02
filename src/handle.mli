@@ -75,6 +75,52 @@ val get_loop : _ t -> Loop.t
 (** Binds {{:http://docs.libuv.org/en/v1.x/handle.html#c.uv_handle_get_loop}
     [uv_get_loop]}. *)
 
+(** Binds {{:http://docs.libuv.org/en/v1.x/handle.html#c.uv_handle_type}
+    [uv_handle_type]}. *)
+module Kind :
+sig
+  type t = [
+    | `UNKNOWN
+    | `ASYNC
+    | `CHECK
+    | `FS_EVENT
+    | `FS_POLL
+    | `HANDLE
+    | `IDLE
+    | `NAMED_PIPE
+    | `POLL
+    | `PREPARE
+    | `PROCESS
+    | `STREAM
+    | `TCP
+    | `TIMER
+    | `TTY
+    | `UDP
+    | `SIGNAL
+    | `FILE
+  ]
+
+  val to_string : t -> string option
+  (** Returns luv's built-in name for the given handle type, or [None] for
+      [`UNKNOWN].
+
+      Binds {{:http://docs.libuv.org/en/v1.x/handle.html#c.uv_handle_type_name}
+      [uv_handle_type_name]}.
+
+      Requires Luv 1.0.0. *)
+end
+
+val guess : File.t -> Kind.t
+(** Suggests the correct handle type for the given file descriptor.
+
+    Binds {{:http://docs.libuv.org/en/v1.x/misc.html#c.uv_guess_handle}
+    [uv_guess_handle]}.
+    
+    The current implementation returns only [`FILE], [`NAMED_PIPE], [`TCP],
+    [`TTY], [`UDP], or [`UNKNOWN].
+
+    Requires Luv 1.0.0. *)
+
 
 
 (** {1 I/O properties} *)

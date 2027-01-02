@@ -1,0 +1,11 @@
+(cram
+ (alias runtest-windows)
+ (deps
+   handle.exe
+ ))
+
+(executables
+ (names
+   handle
+ )
+ (libraries luv))

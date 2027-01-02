@@ -178,8 +178,68 @@ struct
   struct
     module Type =
     struct
-      let tcp = constant "UV_TCP" int
-      let named_pipe = constant "UV_NAMED_PIPE" int
+      let unknown_handle = constant "UV_UNKNOWN_HANDLE" int64_t
+      let async = constant "UV_ASYNC" int64_t
+      let check = constant "UV_CHECK" int64_t
+      let fs_event = constant "UV_FS_EVENT" int64_t
+      let fs_poll = constant "UV_FS_POLL" int64_t
+      let handle = constant "UV_HANDLE" int64_t
+      let idle = constant "UV_IDLE" int64_t
+      let named_pipe = constant "UV_NAMED_PIPE" int64_t
+      let poll = constant "UV_POLL" int64_t
+      let prepare = constant "UV_PREPARE" int64_t
+      let process = constant "UV_PROCESS" int64_t
+      let stream = constant "UV_STREAM" int64_t
+      let tcp = constant "UV_TCP" int64_t
+      let timer = constant "UV_TIMER" int64_t
+      let tty = constant "UV_TTY" int64_t
+      let udp = constant "UV_UDP" int64_t
+      let signal = constant "UV_SIGNAL" int64_t
+      let file = constant "UV_FILE" int64_t
+
+      type t = [
+        | `UNKNOWN
+        | `ASYNC
+        | `CHECK
+        | `FS_EVENT
+        | `FS_POLL
+        | `HANDLE
+        | `IDLE
+        | `NAMED_PIPE
+        | `POLL
+        | `PREPARE
+        | `PROCESS
+        | `STREAM
+        | `TCP
+        | `TIMER
+        | `TTY
+        | `UDP
+        | `SIGNAL
+        | `FILE
+      ]
+
+      let t : t typ =
+        enum
+          "uv_handle_type" ~typedef:true ~unexpected:(fun _ -> `UNKNOWN) [
+            `UNKNOWN, unknown_handle;
+            `ASYNC, async;
+            `CHECK, check;
+            `FS_EVENT, fs_event;
+            `FS_POLL, fs_poll;
+            `HANDLE, handle;
+            `IDLE, idle;
+            `NAMED_PIPE, named_pipe;
+            `POLL, poll;
+            `PREPARE, prepare;
+            `PROCESS, process;
+            `STREAM, stream;
+            `TCP, tcp;
+            `TIMER, timer;
+            `TTY, tty;
+            `UDP, udp;
+            `SIGNAL, signal;
+            `FILE, file;
+          ]
     end
 
     type 'kind handle

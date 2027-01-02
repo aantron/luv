@@ -71,3 +71,15 @@ let fileno handle =
 
 let get_loop handle =
   C.Functions.Handle.get_loop (coerce handle)
+
+module Kind =
+struct
+  include C.Types.Handle.Type
+
+  let to_string = function
+    | `UNKNOWN -> None
+    | type_ -> Some (C.Functions.Handle.type_name type_)
+end
+
+let guess file =
+  C.Functions.Handle.guess_handle (File.to_int file)

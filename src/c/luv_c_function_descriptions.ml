@@ -596,6 +596,14 @@ struct
     let set_data =
       foreign "uv_handle_set_data"
         (ptr t @-> ptr void @-> returning void)
+
+    let type_name =
+      foreign "uv_handle_type_name"
+        (Types.Handle.Type.t @-> returning string)
+
+    let guess_handle =
+      foreign "uv_guess_handle"
+        (Types.File.t @-> returning Types.Handle.Type.t)
   end
 
   module Request =
@@ -1037,7 +1045,7 @@ struct
 
     let pending_type =
       foreign "uv_pipe_pending_type"
-        (ptr t @-> returning int)
+        (ptr t @-> returning Types.Handle.Type.t)
 
     let chmod =
       foreign "uv_pipe_chmod"

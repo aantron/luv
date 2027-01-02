@@ -118,9 +118,9 @@ let receive_handle pipe =
     `None
   else
     let pending_type = C.Functions.Pipe.pending_type pipe in
-    if pending_type = C.Types.Handle.Type.tcp then
+    if pending_type = `TCP then
       `TCP (accept_handle pipe)
-    else if pending_type = C.Types.Handle.Type.named_pipe then
+    else if pending_type = `NAMED_PIPE then
       `Pipe (accept_handle pipe)
     else
       `None

@@ -327,6 +327,30 @@
         return NULL;
     }
 
+    static const char* uv_handle_type_name(uv_handle_type type)
+    {
+        switch (type) {
+            case UV_ASYNC: return "async";
+            case UV_CHECK: return "check";
+            case UV_FS_EVENT: return "fs_event";
+            case UV_FS_POLL: return "fs_poll";
+            case UV_HANDLE: return "handle";
+            case UV_IDLE: return "idle";
+            case UV_NAMED_PIPE: return "pipe";
+            case UV_POLL: return "poll";
+            case UV_PREPARE: return "prepare";
+            case UV_PROCESS: return "process";
+            case UV_STREAM: return "stream";
+            case UV_TCP: return "tcp";
+            case UV_TIMER: return "timer";
+            case UV_TTY: return "tty";
+            case UV_UDP: return "udp";
+            case UV_SIGNAL: return "signal";
+            case UV_FILE: return "file";
+            default: return NULL;
+        }
+    }
+
     static size_t uv_stream_get_write_queue_size(const uv_stream_t *stream)
     {
         return stream->write_queue_size;
