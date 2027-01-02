@@ -831,3 +831,7 @@
 
     #define UV_PROCESS_WINDOWS_FILE_PATH_EXACT_NAME 0
 #endif
+
+#if UV_VERSION_MAJOR == 1 && UV_VERSION_MINOR < 49
+    #define UV_TCP_REUSEPORT 0
+#endif

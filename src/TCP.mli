@@ -91,12 +91,18 @@ val simultaneous_accepts : t -> bool -> (unit, Error.t) result
     {{:http://docs.libuv.org/en/v1.x/tcp.html#c.uv_tcp_simultaneous_accepts}
     [uv_tcp_simultaneous_accepts]}. *)
 
-val bind : ?ipv6only:bool -> t -> Sockaddr.t -> (unit, Error.t) result
+val bind :
+  ?ipv6only:bool -> ?reuseport:bool -> t -> Sockaddr.t ->
+    (unit, Error.t) result
 (** Assigns an address to the given TCP socket.
 
     Binds {{:http://docs.libuv.org/en/v1.x/tcp.html#c.uv_tcp_bind}
     [uv_tcp_bind]}. See {{:http://man7.org/linux/man-pages/man3/bind.3p.html}
-    [bind(3p)]}. *)
+    [bind(3p)]}.
+
+    [?reuseport] requires Luv 1.0.0 and libuv 1.49.0.
+
+    {{!Luv.Require} Feature check}: [Luv.Require.(has tcp_reuseport)] *)
 
 val getsockname : t -> (Sockaddr.t, Error.t) result
 (** Retrieves the address assigned to the given TCP socket.

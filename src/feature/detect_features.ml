@@ -297,6 +297,7 @@ let () =
   needs 22 "strerror_r" "See {!Luv.Error.strerror}.";
   needs 32 "tcp_close_reset" "See {!Luv.TCP.close_reset}.";
   needs  7 "tcp_init_ex" "See {!Luv.TCP.init}.";
+  needs 49 "tcp_reuseport" "See {!Luv.TCP.bind}.";
   needs 40 "timer_get_due_in" "See {!Luv.Timer.get_due_in}.";
   needs 26 "thread_stack_size" "See {!Luv.Thread.create}.";
   needs 10 "translate_sys_error" "See {!Luv.Error.translate_sys_error}.";

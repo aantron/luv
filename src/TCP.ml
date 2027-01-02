@@ -62,8 +62,13 @@ let simultaneous_accepts tcp enable =
   C.Functions.TCP.simultaneous_accepts tcp enable
   |> Error.to_result ()
 
-let bind ?(ipv6only = false) tcp address =
-  let flags = if ipv6only then C.Types.TCP.ipv6only else 0 in
+let bind ?(ipv6only = false) ?(reuseport = false) tcp address =
+  let flags =
+    let accumulate = Helpers.Bit_field.accumulate in
+    0
+    |> accumulate C.Types.TCP.ipv6only ipv6only
+    |> accumulate C.Types.TCP.reuseport reuseport
+  in
   C.Functions.TCP.bind tcp (Sockaddr.as_sockaddr address) flags
   |> Error.to_result ()
 

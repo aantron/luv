@@ -415,6 +415,7 @@ struct
   module TCP =
   struct
     let ipv6only = constant "UV_TCP_IPV6ONLY" int
+    let reuseport = constant "UV_TCP_REUSEPORT" int
 
     let t : ([ `TCP ] Stream.t) typ = typedef (structure "`TCP") "uv_tcp_t"
     let () = seal t
